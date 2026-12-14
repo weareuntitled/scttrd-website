@@ -8,6 +8,10 @@ import { down as downUsersApiKeyRepair, up as upUsersApiKeyRepair } from './2026
 import { down as downShowsDetails, up as upShowsDetails } from './20261009_000000_add_shows_details'
 import { down as downNews, up as upNews } from './20261019_000000_add_news'
 import { down as downFactsFooter, up as upFactsFooter } from './20261020_000000_add_facts_footer'
+import {
+  down as downUsersResetPasswordRequestedAt,
+  up as upUsersResetPasswordRequestedAt,
+} from './20261214_000000_add_users_reset_password_requested_at'
 
 export const migrations = [
   { name: '20260908_000000_add_shows_lineup', up: up000000, down: down000000 },
@@ -20,4 +24,9 @@ export const migrations = [
   { name: '20261009_000000_add_shows_details', up: upShowsDetails, down: downShowsDetails },
   { name: '20261019_000000_add_news', up: upNews, down: downNews },
   { name: '20261020_000000_add_facts_footer', up: upFactsFooter, down: downFactsFooter },
+  {
+    name: '20261214_000000_add_users_reset_password_requested_at',
+    up: upUsersResetPasswordRequestedAt,
+    down: downUsersResetPasswordRequestedAt,
+  },
 ]
