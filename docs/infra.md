@@ -15,6 +15,17 @@ schreiben. Hier stehen nur **wo** etwas liegt und **welche Keys** es gibt.
 | Deploy-Pfad auf dem Server | `/opt/scttrd` (Compose: `/opt/scttrd/all-inclusive/`) |
 | CI-Deploy | `.github/workflows/deploy.yml` — Secrets `SERVER_HOST`, `SERVER_USER`, `SERVER_SSH_KEY`, `SERVER_KNOWN_HOSTS`, `DEPLOY_PATH` |
 
+### Härtung (seit 2026-12-14)
+
+| Was | Stand |
+|-----|-------|
+| SSH | nur Schlüssel, kein Passwort-Login: `/etc/ssh/sshd_config.d/00-hardening.conf` (`PasswordAuthentication no`, `PermitRootLogin prohibit-password`, `MaxAuthTries 3`) |
+| fail2ban | Jail `sshd` aktiv, Config `/etc/fail2ban/jail.local`; Status: `fail2ban-client status sshd`, Entsperren: `fail2ban-client set sshd unbanip <ip>` |
+| SSH-Logins prüfen | `journalctl -o short-iso \| grep "Accepted "` (Schlüssel-Fingerprints: `ssh-keygen -lf /root/.ssh/authorized_keys`) |
+| HTTP-Zugriffslog | Caddy schreibt nach `/data/logs/{web,cms,docs}.log` im Volume `caddy_data`, 30 Tage. Lesen: `docker exec scttrd-all-caddy tail -f /data/logs/cms.log` |
+
+Bei vielen Schlüsseln im ssh-agent wegen `MaxAuthTries 3` immer mit `-i ~/.ssh/scttrd-server -o IdentitiesOnly=yes` verbinden.
+
 Typische Befehle:
 
 ```bash

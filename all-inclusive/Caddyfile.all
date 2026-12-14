@@ -1,15 +1,38 @@
 # SCTTRD Server — Caddy für Website, CMS und Wiki.
+
+# Zugriffslog (IP, Pfad, Status) für Sicherheitsprüfungen.
+# Liegt im Volume caddy_data unter /data/logs/, wird bei 20 MB rotiert
+# und nach 30 Tagen gelöscht (Datenschutz: IP-Adressen nicht länger aufheben).
+(access_log) {
+	log {
+		output file /data/logs/{args[0]}.log {
+			roll_size 20MiB
+			roll_keep 10
+			roll_keep_for 720h
+		}
+		format json
+	}
+}
+
 scttrd.de {
+	import access_log web
 	encode zstd gzip
 	reverse_proxy web:4321
 }
 
+www.scttrd.de {
+	import access_log web
+	redir https://scttrd.de{uri} permanent
+}
+
 cms.scttrd.de {
+	import access_log cms
 	encode zstd gzip
 	reverse_proxy cms:3000
 }
 
 docs.scttrd.de {
+	import access_log docs
 	encode zstd gzip
 	reverse_proxy docmost:3000
 }
